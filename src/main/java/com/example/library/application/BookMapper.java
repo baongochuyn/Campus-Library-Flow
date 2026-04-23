@@ -1,7 +1,5 @@
 package com.example.library.application;
 
-import java.time.Instant;
-
 import org.springframework.stereotype.Component;
 
 import com.example.library.domain.Book;
@@ -16,6 +14,6 @@ public class BookMapper {
                 book.getAuthor(),
                 book.getIsbn(),
                 book.getStock(),
-                Instant.now());
+                book.getCreatedAt());
     }
 }

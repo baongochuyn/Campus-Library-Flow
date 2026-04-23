@@ -19,10 +19,13 @@ import com.example.library.web.dto.BookResponse;
 import com.example.library.web.dto.CreateBookRequest;
 import com.example.library.web.dto.UpdateBookRequest;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/books")
+@Tag(name = "Books", description = "Operations de gestion des livres")
 public class BookController {
     private final BookApplicationService bookService;
 
@@ -32,22 +35,26 @@ public class BookController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Creer un livre")
     public BookResponse create(
             @Valid @RequestBody CreateBookRequest request) {
         return bookService.create(request);
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Trouver un livre par identifiant")
     public BookResponse findById(@PathVariable UUID id) {
         return bookService.findById(id);
     }
 
     @GetMapping
+    @Operation(summary = "Lister tous les livres")
     public List<BookResponse> findAll() {
         return bookService.findAll();
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Mettre a jour un livre")
     public BookResponse update(
             @PathVariable UUID id,
             @Valid @RequestBody UpdateBookRequest request) {
@@ -56,6 +63,7 @@ public class BookController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Supprimer un livre")
     public void delete(@PathVariable UUID id) {
         bookService.delete(id);
     }

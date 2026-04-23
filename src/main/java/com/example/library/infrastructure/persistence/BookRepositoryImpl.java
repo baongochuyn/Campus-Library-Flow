@@ -1,11 +1,8 @@
 package com.example.library.infrastructure.persistence;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.stereotype.Repository;
 
@@ -14,30 +11,34 @@ import com.example.library.domain.Book;
 
 @Repository
 public class BookRepositoryImpl implements BookRepository {
-    private final Map<UUID, Book> booksById = new ConcurrentHashMap<>();
+    private final SpringDataBookRepository repository;
+
+    public BookRepositoryImpl(SpringDataBookRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public boolean existsByIsbn(String isbn) {
-        return booksById.values().stream().anyMatch(book -> book.getIsbn().equals(isbn));
+        return repository.existsByIsbn(isbn);
     }
 
     @Override
     public void save(Book book) {
-        booksById.put(book.getId(), book);
+        repository.save(book);
     }
 
     @Override
     public Optional<Book> findById(UUID id) {
-        return Optional.ofNullable(booksById.get(id));
+        return repository.findById(id);
     }
 
     @Override
     public List<Book> findAll() {
-        return new ArrayList<>(booksById.values());
+        return repository.findAll();
     }
 
     @Override
     public void deleteById(UUID id) {
-        booksById.remove(id);
+        repository.deleteById(id);
     }
 }

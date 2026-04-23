@@ -1,13 +1,36 @@
 package com.example.library.domain;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "loans")
 public class Loan {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long bookId;
+
+    @Column(nullable = false)
+    private UUID bookId;
+
+    @Column(nullable = false)
     private Long studentId;
+
+    @Column(nullable = false)
     private LocalDate loanDate;
+
     private LocalDate returnDate;
+
+    public Loan() {
+        // JPA constructor
+    }
 
     public Long getId() {
         return id;
@@ -17,11 +40,11 @@ public class Loan {
         this.id = id;
     }
 
-    public Long getBookId() {
+    public UUID getBookId() {
         return bookId;
     }
 
-    public void setBookId(Long bookId) {
+    public void setBookId(UUID bookId) {
         this.bookId = bookId;
     }
 

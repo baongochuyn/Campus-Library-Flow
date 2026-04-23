@@ -1,10 +1,11 @@
 package com.example.library.web.dto;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 public class LoanOutput {
     private Long id;
-    private Long bookId;
+    private UUID bookId;
     private Long studentId;
     private LocalDate loanDate;
     private LocalDate returnDate;
@@ -17,11 +18,11 @@ public class LoanOutput {
         this.id = id;
     }
 
-    public Long getBookId() {
+    public UUID getBookId() {
         return bookId;
     }
 
-    public void setBookId(Long bookId) {
+    public void setBookId(UUID bookId) {
         this.bookId = bookId;
     }
 

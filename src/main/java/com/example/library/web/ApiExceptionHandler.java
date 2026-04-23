@@ -14,6 +14,7 @@ import com.example.library.domain.BookAlreadyExistsException;
 import com.example.library.domain.BookNotAvailableException;
 import com.example.library.domain.BookNotFoundException;
 import com.example.library.domain.BusinessException;
+import com.example.library.domain.LoanNotFoundException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -41,6 +42,24 @@ public class ApiExceptionHandler {
 	public ProblemDetail handleAlreadyExists(BookAlreadyExistsException ex) {
 		ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
 		pd.setTitle("Livre deja enregistre");
+		pd.setDetail(ex.getMessage());
+		return pd;
+	}
+
+	@ExceptionHandler(LoanNotFoundException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public ProblemDetail handleLoanNotFound(LoanNotFoundException ex) {
+		ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+		pd.setTitle("Pret introuvable");
+		pd.setDetail(ex.getMessage());
+		return pd;
+	}
+
+	@ExceptionHandler(IllegalArgumentException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ProblemDetail handleIllegalArgument(IllegalArgumentException ex) {
+		ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+		pd.setTitle("Donnees invalides");
 		pd.setDetail(ex.getMessage());
 		return pd;
 	}

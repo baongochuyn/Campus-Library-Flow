@@ -1,14 +1,21 @@
 package com.example.library.web.dto;
 
+import java.util.UUID;
+
+import jakarta.validation.constraints.NotNull;
+
 public class LoanInput {
-    private Long bookId;
+    @NotNull(message = "Le bookId est obligatoire")
+    private UUID bookId;
+
+    @NotNull(message = "Le studentId est obligatoire")
     private Long studentId;
 
-    public Long getBookId() {
+    public UUID getBookId() {
         return bookId;
     }
 
-    public void setBookId(Long bookId) {
+    public void setBookId(UUID bookId) {
         this.bookId = bookId;
     }
 
