@@ -1,5 +1,7 @@
 package com.example.library.infrastructure.persistence;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,5 +29,15 @@ public class BookRepositoryImpl implements BookRepository {
     @Override
     public Optional<Book> findById(UUID id) {
         return Optional.ofNullable(booksById.get(id));
+    }
+
+    @Override
+    public List<Book> findAll() {
+        return new ArrayList<>(booksById.values());
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        booksById.remove(id);
     }
 }

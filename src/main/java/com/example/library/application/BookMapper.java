@@ -14,6 +14,7 @@ public class BookMapper {
                 book.getId(),
                 book.getTitle(),
                 book.getAuthor(),
+                book.getIsbn(),
                 book.getStock(),
                 Instant.now());
     }

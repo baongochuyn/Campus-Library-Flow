@@ -28,6 +28,15 @@ public class Book {
 
     public void incrementStock() { this.stock++; }
 
+    public void updateDetails(String title, String author, int stock) {
+        if (stock < 0) {
+            throw new IllegalArgumentException("Stock négatif interdit");
+        }
+        this.title = title;
+        this.author = author;
+        this.stock = stock;
+    }
+
     // Getters (pas de setters publics — encapsulation)
     public UUID   getId()     { return id;     }
     public int    getStock()  { return stock;  }

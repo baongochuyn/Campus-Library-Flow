@@ -5,6 +5,8 @@ import com.example.library.domain.BookAlreadyExistsException;
 import com.example.library.domain.BookNotFoundException;
 import com.example.library.web.dto.BookResponse;
 import com.example.library.web.dto.CreateBookRequest;
+import com.example.library.web.dto.UpdateBookRequest;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -57,5 +59,27 @@ public class BookApplicationService {
         return bookRepository.findById(id)
             .map(bookMapper::toResponse)
             .orElseThrow(() -> new BookNotFoundException(id));
+    }
+
+    public List<BookResponse> findAll() {
+        return bookRepository.findAll()
+                .stream()
+                .map(bookMapper::toResponse)
+                .toList();
+    }
+
+    public BookResponse update(UUID id, UpdateBookRequest request) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new BookNotFoundException(id));
+
+        book.updateDetails(request.title(), request.author(), request.stock());
+        bookRepository.save(book);
+        return bookMapper.toResponse(book);
+    }
+
+    public void delete(UUID id) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new BookNotFoundException(id));
+        bookRepository.deleteById(book.getId());
     }
 }

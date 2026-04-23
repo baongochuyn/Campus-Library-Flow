@@ -7,6 +7,7 @@ public record BookResponse(
     UUID   id,
     String title,
     String author,
+    String isbn,
     int    stock,
     Instant createdAt
 ) {}
