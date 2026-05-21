@@ -1,7 +1,7 @@
 package com.example.loan.web;
 
-import static com.example.loan.web.LoanDtos.CreateLoanRequest;
-import static com.example.loan.web.LoanDtos.LoanResponse;
+import com.example.loan.web.CreateLoanRequest;
+import com.example.loan.web.LoanResponse;
 
 import java.util.List;
 

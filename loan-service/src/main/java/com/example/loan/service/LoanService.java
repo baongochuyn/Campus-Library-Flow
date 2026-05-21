@@ -7,8 +7,12 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Service;
 
+import com.example.loan.domain.BookNotAvailableException;
+import com.example.loan.domain.BookNotFoundException;
+import com.example.loan.domain.CatalogUnavailableException;
 import com.example.loan.domain.BusinessException;
 import com.example.loan.domain.Loan;
+import feign.FeignException;
 
 @Service
 public class LoanService {
@@ -21,12 +25,28 @@ public class LoanService {
     }
 
     public Loan create(java.util.UUID bookId, Long studentId) {
-        CatalogClient.AvailabilityResponse availability = catalogClient.getAvailability(bookId);
-        if (!availability.available()) {
-            throw new BusinessException("Livre non disponible");
+        CatalogClient.AvailabilityResponse availability;
+        try {
+            availability = catalogClient.getAvailability(bookId);
+        } catch (FeignException.NotFound e) {
+            throw new BookNotFoundException("Livre introuvable: " + bookId);
+        } catch (FeignException e) {
+            throw new CatalogUnavailableException("Erreur lors de la vérification du catalogue");
         }
 
-        catalogClient.decrement(bookId);
+        if (availability == null) {
+            throw new BookNotFoundException("Livre introuvable: " + bookId);
+        }
+
+        if (!availability.available()) {
+            throw new BookNotAvailableException("Livre non disponible");
+        }
+
+        try {
+            catalogClient.decrement(bookId);
+        } catch (FeignException e) {
+            throw new CatalogUnavailableException("Erreur lors de la mise à jour du stock");
+        }
 
         // créer le prêt localement
         Loan loan = new Loan();

@@ -31,14 +31,25 @@ cd api-gateway && ../mvnw spring-boot:run
 - `PUT /api/v1/loans/{loanId}/return`
 - `GET /api/v1/loans/students/{studentId}`
 
+## Contrat interne
+
+Ce contrat n'est pas exposé via le gateway ni documenté dans Swagger public. Il sert uniquement aux appels inter-services.
+
+- `catalog-service` expose `GET /internal/books/{bookId}/availability`
+- `catalog-service` expose `PUT /internal/books/{bookId}/decrement`
+- `catalog-service` expose `PUT /internal/books/{bookId}/increment`
+- `loan-service` appelle ces endpoints via Feign pour vérifier la disponibilité et mettre à jour le stock
+
+Règles du contrat:
+
+- `availability` retourne `available` et `stock`
+- `decrement` est appelé après la création d'un prêt
+- `increment` est appelé lors du retour d'un prêt
+- Les endpoints internes restent séparés de l'API publique pour garder les responsabilités claires
+
 ## Swagger
 
 - Gateway: `http://localhost:8080/swagger-ui.html`
 - Catalog: `http://localhost:8081/swagger-ui.html`
 - Loan: `http://localhost:8082/swagger-ui.html`
 
-## Distributed impact demonstrated
-
-- Inter-service call from `loan-service` to `catalog-service` using WebClient.
-- Timeout on network call (`2s`) in `CatalogClient`.
-- Contract dependency through REST endpoints (`/decrement` and `/increment`).

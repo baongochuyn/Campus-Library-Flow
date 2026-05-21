@@ -74,18 +74,6 @@ public class BookController {
         catalogService.delete(id);
     }
 
-    @PutMapping("/{id}/decrement")
-    @Operation(summary = "Decrement stock (called by loan-service)")
-    public BookResponse decrement(@PathVariable UUID id) {
-        return toResponse(catalogService.decrement(id));
-    }
-
-    @PutMapping("/{id}/increment")
-    @Operation(summary = "Increment stock (called by loan-service)")
-    public BookResponse increment(@PathVariable UUID id) {
-        return toResponse(catalogService.increment(id));
-    }
-
     private BookResponse toResponse(Book book) {
         return new BookResponse(book.getId(), book.getTitle(), book.getAuthor(), book.getIsbn(), book.getStock());
     }

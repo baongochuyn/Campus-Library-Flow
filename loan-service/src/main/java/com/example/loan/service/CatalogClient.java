@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 @FeignClient(name = "catalog-service", url = "${catalog.url}")
 public interface CatalogClient {
 
-    @GetMapping("/api/v1/books/{bookId}/availability")
+    @GetMapping("/internal/books/{bookId}/availability")
     AvailabilityResponse getAvailability(@PathVariable UUID bookId);
 
-    @PutMapping("/api/v1/books/{bookId}/decrement")
+    @PutMapping("/internal/books/{bookId}/decrement")
     void decrement(@PathVariable UUID bookId);
 
-    @PutMapping("/api/v1/books/{bookId}/increment")
+    @PutMapping("/internal/books/{bookId}/increment")
     void increment(@PathVariable UUID bookId);
 
     record AvailabilityResponse(boolean available, int stock) {
